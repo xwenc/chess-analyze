@@ -1,0 +1,48 @@
+/* Board-first layout based on the supplied green / ivory reference. */
+body:has(.board-focused){background:#302e2b}
+.board-focused{--board-size:min(calc(100vw - 56px),calc(100dvh - 32px));min-height:100dvh;background:#302e2b;display:block;padding:16px 28px}
+.board-focused>.sidebar,.board-focused main>header,.board-focused .page-heading,.board-focused .board-caption,.board-focused .player,.board-focused .eval-bar,.board-focused .board-toolbar,.board-focused .board-tip,.board-focused footer{display:none}
+.board-focused main{margin:0;padding:0;width:100%;max-width:none}
+.board-focused .analysis-layout{display:block}
+.board-focused .board-column{width:var(--board-size);max-width:100%}
+.board-focused .board-wrap{margin:0;display:block}
+.board-focused .board{width:100%;border-radius:6px;box-shadow:none;overflow:hidden}
+.board-focused .square{container-type:inline-size;outline-offset:-4px}
+.board-focused .light-square{background:#ebecd0;color:#739552}
+.board-focused .dark-square{background:#739552;color:#ebecd0}
+.board-focused .square.last-move.light-square{background:#f2ed9b}
+.board-focused .square.last-move.dark-square{background:#b4c66e}
+.board-focused .square.selected{background:#baca63}
+.board-focused .rank,.board-focused .file{font-family:Arial,sans-serif;font-size:23cqw;font-weight:600;line-height:1;pointer-events:none;z-index:3}
+.board-focused .rank{left:6.4%;top:8%}
+.board-focused .file{right:6.4%;bottom:5%}
+.chess-piece{position:absolute;width:100%;height:100%;inset:0;display:block;pointer-events:none;filter:drop-shadow(0 1px 1px #0003);z-index:1}
+.board-focused .target{z-index:2}
+.board-settings-button{position:fixed;right:5px;top:21px;background:transparent;color:#9b9993;padding:4px;display:grid;place-items:center;z-index:11;border-radius:4px}
+.board-settings-button:hover{background:#45413c;color:#eee}
+.board-settings-button svg{width:22px;height:22px}
+.board-focused .analysis-column{display:none}
+.board-focused.panel-open .analysis-column{display:grid;position:fixed;right:15px;top:58px;bottom:16px;width:390px;max-width:calc(100vw - 30px);overflow-y:auto;overscroll-behavior:contain;z-index:10;padding:20px;background:#272824fa;border:1px solid #525746;border-radius:10px;box-shadow:0 12px 70px #0009;gap:14px;align-content:start;scrollbar-width:thin;scrollbar-color:#606b4d transparent;backdrop-filter:blur(16px)}
+.drawer-heading h1{font-size:21px;color:#e8ebdd;letter-spacing:0}
+.drawer-heading p{margin:5px 0 0;font-size:12px;color:#b1bf9a}
+.drawer-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.drawer-actions button{background:#373d30;border:1px solid #4d5940;border-radius:5px;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 4px;font-size:12px;color:#d0dcbc}
+.drawer-actions button:hover{background:#46543b}
+.drawer-navigation{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #454b3c;border-bottom:1px solid #454b3c;padding:6px 0}
+.drawer-navigation>span{font-size:12px;color:#d3dec6;font-variant-numeric:tabular-nums}
+.board-focused .panel{border-color:#464d3d;background:#2c3028}
+.board-focused .move-list{height:180px}
+.board-focused .insight{display:none}
+.board-focused .tabs{gap:16px}
+.board-focused .tabs>span{display:none}
+.board-focused .modal-backdrop{z-index:30}
+@media(max-width:600px){.board-focused{--board-size:min(calc(100vw - 36px),calc(100dvh - 16px));padding:8px}.board-focused .board{border-radius:4px}.board-settings-button{right:2px;top:9px;padding:2px}.board-settings-button svg{width:19px;height:19px}.board-focused.panel-open .analysis-column{top:42px;right:8px;bottom:8px;max-width:calc(100vw - 16px);padding:16px}}
+/* Keep full engine lines visible; the drawer itself provides scrolling. */
+.board-focused.panel-open .analysis-column{grid-auto-rows:max-content}
+.board-focused .board{touch-action:none;user-select:none;-webkit-user-select:none}
+.board-focused .square.draggable-piece{cursor:grab}
+.board-focused .square.drag-source{cursor:grabbing}
+.board-focused .drag-source>.chess-piece{opacity:0}
+.board-focused .square.drag-destination{box-shadow:inset 0 0 0 4px #f7f8caaa}
+.dragged-piece{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:25;filter:drop-shadow(0 8px 5px #0005)}
+.dragged-piece .chess-piece{filter:none}
